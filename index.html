@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KKN Kelompok 27 UNIB</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-logo">KKN <span>27</span></div>
+      <div class="loader-bar"></div>
+    </div>
+
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <img src="logo.png" alt="Logo UNIB" class="unib-logo" />
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#stats">Profil</a></li>
+          <li><a href="#members">Anggota</a></li>
+          <li><a href="#proker">Proker</a></li>
+          <li><a href="#gallery">Galeri</a></li>
+          <li><a href="#location">Lokasi</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="btn-dark"
+            id="darkToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fa-solid fa-moon" id="darkIcon"></i>
+          </button>
+          <button
+            class="btn-primary"
+            onclick="
+              document
+                .getElementById('proker')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            <i class="fa-solid fa-rocket"></i> Program Kerja
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about" class="nav-m-link">Tentang KKN</a>
+      <a href="#stats" class="nav-m-link">Profil Kelompok</a>
+      <a href="#members" class="nav-m-link">Anggota</a>
+      <a href="#proker" class="nav-m-link">Program Kerja</a>
+      <a href="#gallery" class="nav-m-link">Galeri</a>
+      <a href="#location" class="nav-m-link">Lokasi</a>
+      <a href="#timeline" class="nav-m-link">Timeline</a>
+    </div>
+
+    <section id="hero">
+      <div class="hero-mesh"></div>
+      <div class="hero-dots"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          Kuliah Kerja Nyata · Periode 108
+        </div>
+        <h1 class="hero-title">
+          Kelompok <span class="accent">27</span>
+          <span class="line2">Mengabdi Bersama</span>
+        </h1>
+        <p class="hero-univ">Universitas Bengkulu</p>
+        <p class="hero-tagline">
+          <em>Bersatu dalam karya, tumbuh bersama masyarakat.</em><br />
+          Kami hadir untuk memberikan kontribusi nyata bagi kemajuan Desa Lokasi
+          Baru.
+        </p>
+        <div class="hero-cta">
+          <button
+            class="cta-solid"
+            onclick="
+              document
+                .getElementById('about')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            <i class="fa-solid fa-circle-info"></i> Tentang Kami
+          </button>
+          <button
+            class="cta-outline"
+            onclick="
+              document
+                .getElementById('proker')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            <i class="fa-solid fa-list-check"></i> Program Kerja
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hs-item">
+            <div class="hs-num">9</div>
+            <div class="hs-label">Anggota</div>
+          </div>
+          <div class="hs-item">
+            <div class="hs-num">45</div>
+            <div class="hs-label">Hari KKN</div>
+          </div>
+          <div class="hs-item">
+            <div class="hs-num">5</div>
+            <div class="hs-label">Program Kerja</div>
+          </div>
+          <div class="hs-item">
+            <div class="hs-num">1</div>
+            <div class="hs-label">Desa Binaan</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="hero-scroll"
+        onclick="
+          document
+            .getElementById('about')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        <span>Scroll</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <section id="about" class="section-wrap">
+      <div class="section-inner">
+        <div class="about-intro" data-aos="fade-up">
+          <div class="about-visual" data-aos="fade-right" data-aos-delay="100">
+            <div class="about-visual-inner">
+              <i class="fa-solid fa-house-chimney-medical"></i>
+            </div>
+            <div class="about-badge-float">
+              <div class="abf-num">108</div>
+              <div class="abf-text">Periode KKN</div>
+            </div>
+          </div>
+          
+          <div class="about-description" data-aos="fade-left" data-aos-delay="200">
+            <p class="section-label">Tentang KKN</p>
+            <h2 class="section-title">
+              Pengabdian <span>Nyata</span><br />untuk Masyarakat
+            </h2>
+            <p class="section-desc">
+              KKN adalah wujud nyata Tri Dharma Perguruan Tinggi — kami membawa
+              ilmu dan semangat ke tengah-tengah masyarakat Desa Lokasi Baru.
+            </p>
+            <p class="about-text">
+              Kuliah Kerja Nyata (KKN) merupakan program pengabdian mahasiswa
+              kepada masyarakat yang dilaksanakan selama
+              <strong>45 hari</strong> di Desa Lokasi Baru, Kecamatan Air
+              Periukan, Kabupaten Seluma. Kami berkomitmen untuk memberikan
+              dampak positif yang berkelanjutan.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <div class="about-card" data-aos="zoom-in" data-aos-delay="300">
+            <div class="ac-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="ac-title">Tujuan Kami</div>
+            <div class="ac-text">
+              Meningkatkan kesejahteraan dan pemberdayaan masyarakat desa
+              melalui program inovatif.
+            </div>
+          </div>
+          <div class="about-card" data-aos="zoom-in" data-aos-delay="350">
+            <div class="ac-icon">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="ac-title">Lokasi Desa</div>
+            <div class="ac-text">
+              Desa Lokasi Baru, wilayah dengan potensi alam dan kearifan
+              lokal yang kaya.
+            </div>
+          </div>
+          <div class="about-card" data-aos="zoom-in" data-aos-delay="400">
+            <div class="ac-icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="ac-title">Kontribusi</div>
+            <div class="ac-text">
+              Pendidikan, kesehatan, infrastruktur, dan pemberdayaan ekonomi
+              warga desa.
+            </div>
+          </div>
+          <div class="about-card" data-aos="zoom-in" data-aos-delay="450">
+            <div class="ac-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="ac-title">Harapan Kami</div>
+            <div class="ac-text">
+              Meninggalkan warisan positif yang dapat dirasakan masyarakat
+              jangka panjang.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="section-wrap">
+      <div class="section-inner">
+        <div data-aos="fade-up">
+          <p class="section-label">Profil Kelompok</p>
+          <h2 class="section-title">Identitas <span>Kelompok</span> KKN</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-num" data-count="9">0</div>
+            <div class="stat-label">Anggota Kelompok</div>
+            <div class="stat-sub">5 Divisi Aktif</div>
+          </div>
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="80">
+            <div class="stat-icon">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div class="stat-num" data-count="45">0</div>
+            <div class="stat-label">Hari Pengabdian</div>
+            <div class="stat-sub">17 Jun – 31 Jul 2026</div>
+          </div>
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="160">
+            <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+            <div class="stat-num" data-count="5">0</div>
+            <div class="stat-label">Program Kerja</div>
+            <div class="stat-sub">Lintas Bidang</div>
+          </div>
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="240">
+            <div class="stat-icon"><i class="fa-solid fa-house-flag"></i></div>
+            <div class="stat-num" data-count="1">0</div>
+            <div class="stat-label">Desa Binaan</div>
+            <div class="stat-sub">Desa Lokasi Baru</div>
+          </div>
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="320">
+            <div class="stat-icon">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div
+              class="stat-num"
+              style="font-size: 1.2rem; line-height: 1.4"
+              data-text="DPL"
+            >
+              —
+            </div>
+            <div class="stat-label">Dosen Pembimbing</div>
+            <div class="stat-sub">Universitas Bengkulu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="section-wrap">
+      <div class="section-inner">
+        <div
+          data-aos="fade-up"
+          style="
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <p class="section-label">Tim Kami</p>
+            <h2 class="section-title">Anggota <span>Kelompok</span> 27</h2>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="swiper memberSwiper"
+        style="padding: 0 clamp(1.5rem, 5vw, 4rem)"
+      >
+        <div class="swiper-wrapper" id="memberWrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <section id="proker" class="section-wrap">
+      <div class="section-inner">
+        <div data-aos="fade-up">
+          <p class="section-label">Proker</p>
+          <h2 class="section-title">Program <span>Kerja</span> Unggulan</h2>
+          <p class="section-desc">
+            Program kerja lintas bidang yang kami rancang untuk menjawab
+            kebutuhan nyata masyarakat Desa Lokasi Baru.
+          </p>
+        </div>
+        <div class="proker-grid" id="prokerGrid"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-wrap">
+      <div class="section-inner">
+        <div data-aos="fade-up">
+          <p class="section-label">Dokumentasi</p>
+          <h2 class="section-title">Galeri <span>Kegiatan</span></h2>
+          <p class="section-desc">
+            Momen-momen berharga selama pengabdian bersama masyarakat Desa
+            Lokasi Baru.
+          </p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <div id="lightbox" onclick="closeLightbox()">
+      <button class="lb-close" onclick="closeLightbox()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lbImg" src="" alt="Gallery" />
+    </div>
+
+    <section id="location" class="section-wrap">
+      <div class="section-inner">
+        <div data-aos="fade-up">
+          <p class="section-label">Lokasi KKN</p>
+          <h2 class="section-title">Peta <span>Lokasi</span> Posko</h2>
+          <p class="section-desc">
+            Posko utama kami berlokasi di Desa Lokasi Baru, siap melayani dan
+            membaur dengan masyarakat.
+          </p>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-info" data-aos="fade-right" data-aos-delay="100">
+            <div class="loc-item">
+              <div class="loc-ico">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="loc-texts">
+                <h4>Alamat Posko</h4>
+                <p>Desa Lokasi Baru,<br />Kec. Air Periukan</p>
+              </div>
+            </div>
+            <div class="loc-item">
+              <div class="loc-ico"><i class="fa-solid fa-city"></i></div>
+              <div class="loc-texts">
+                <h4>Kabupaten / Provinsi</h4>
+                <p>Kabupaten Seluma, Bengkulu<br />Kode Pos 38877</p>
+              </div>
+            </div>
+            <div class="loc-item">
+              <div class="loc-ico"><i class="fa-solid fa-clock"></i></div>
+              <div class="loc-texts">
+                <h4>Periode KKN</h4>
+                <p>17 Juni 2026 — 31 Juli 2026<br />45 Hari Pengabdian</p>
+              </div>
+            </div>
+            <div class="loc-item">
+              <div class="loc-ico"><i class="fa-solid fa-phone"></i></div>
+              <div class="loc-texts">
+                <h4>Kontak Posko</h4>
+                <p>+62 812-3456-7890 (Ketua)<br />kkn27.unib@gmail.com</p>
+              </div>
+            </div>
+          </div>
+          <div data-aos="fade-left" data-aos-delay="200">
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section-wrap">
+      <div class="section-inner">
+        <div data-aos="fade-up">
+          <p class="section-label">Perjalanan Kami</p>
+          <h2 class="section-title">Timeline <span>Kegiatan</span></h2>
+        </div>
+        <div class="tl-wrap" id="tlWrap"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="brand-name">KKN <span>27</span></div>
+            <p>
+              Kelompok KKN 27 Universitas Bengkulu (Periode 108) — bersama
+              mengabdi, tumbuh, dan memberi dampak nyata bagi masyarakat Desa
+              Lokasi Baru.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#" class="social-btn" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+              <a href="#" class="social-btn" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="mailto:kkn27.unib@gmail.com" class="social-btn" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a href="#" class="social-btn" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>Navigasi</h5>
+            <ul>
+              <li><a href="#about">Tentang KKN</a></li>
+              <li><a href="#stats">Profil Kelompok</a></li>
+              <li><a href="#members">Anggota</a></li>
+              <li><a href="#proker">Program Kerja</a></li>
+              <li><a href="#gallery">Galeri</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Informasi</h5>
+            <ul>
+              <li><a href="#location">Lokasi</a></li>
+              <li><a href="#timeline">Timeline</a></li>
+              <li><a href="#">Universitas Bengkulu</a></li>
+              <li><a href="#">Desa Lokasi Baru</a></li>
+              <li><a href="#">Dokumentasi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Kontak</h5>
+            <ul>
+              <li><a href="mailto:kkn27.unib@gmail.com">kkn27.unib@gmail.com</a></li>
+              <li><a href="tel:+6281234567890">+62 812-3456-7890</a></li>
+              <li><a href="#">@kkn27_unib</a></li>
+              <li><a href="#">Bengkulu, Indonesia</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            © 2026 <span>KKN Kelompok 27</span> · Universitas Bengkulu. All
+            rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button id="btt" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
